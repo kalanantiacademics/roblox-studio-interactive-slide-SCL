@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Roblox Studio Level 1 - Professional Deck</title>
+  <style>
+    :root {
+      --bgA:#0b1020; --bgB:#131a36; --bgC:#1b0f3b;
+      --ink:#ffffff; --muted:rgba(255,255,255,.8);
+      --orange1:#f6a03a; --orange2:#e37420;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+      --r1:26px;
+    }
+
+    * { box-sizing: border-box; color: var(--ink) !important; }
+    body, html { 
+      margin: 0; padding: 0; height: 100vh; overflow: hidden; 
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: #070a14;
+    }
+
+    .deck { width: 100vw; height: 100vh; position: relative; }
+    .slide { 
+      display: none; width: 100%; height: 100%; 
+      place-items: center; padding: 40px;
+      background: 
+        radial-gradient(900px 520px at 65% 20%, rgba(130,150,255,.18), transparent 62%),
+        linear-gradient(180deg, #070a14, #0a0f20 45%, #120a2a 85%, #14072b);
+    }
+    .slide.active { display: grid; }
+
+    .frame {
+      width: min(1300px, 95vw);
+      height: min(800px, 90vh);
+      border-radius: var(--r1);
+      border: 1px solid rgba(255,255,255,.15);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      padding: 40px;
+    }
+
+    /* Layout Helpers */
+    .centered-content {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      width: 100%; height: 100%;
+      gap: 20px;
+    }
+
+    h1 { font-size: 56px; margin: 0; font-weight: 900; }
+    h2 { font-size: 42px; color: var(--orange1) !important; margin: 10px 0; }
+    p { font-size: 20px; line-height: 1.6; max-width: 800px; margin: 10px auto; }
+
+    .img-main { max-height: 350px; border-radius: 20px; border: 1px solid #fff2; margin: 20px 0; }
+
+    /* Lists and Steps */
+    .step-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px; width: 100%; margin-top: 30px;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.07); padding: 25px; border-radius: 18px;
+      border: 1px solid #fff1; display: flex; flex-direction: column; align-items: center;
+    }
+    .step-num { 
+      width: 40px; height: 40px; background: var(--orange1); 
+      border-radius: 50%; display: grid; place-items: center; 
+      font-weight: 900; margin-bottom: 15px; 
+    }
+
+    /* Checklist Styles */
+    .check-item {
+      display: flex; align-items: center; gap: 15px; background: #fff1;
+      padding: 15px 30px; border-radius: 50px; width: 100%; max-width: 600px;
+      margin-bottom: 10px; cursor: pointer; transition: 0.3s;
+    }
+    .check-item:hover { background: #fff2; }
+    input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--orange1); }
+
+    /* Quiz Styles */
+    .quiz-container { width: 100%; max-width: 800px; }
+    .opt { 
+      width: 100%; padding: 18px; margin: 10px 0; border-radius: 15px; 
+      border: 1px solid #fff2; background: #fff1; font-size: 18px;
+      font-weight: bold; cursor: pointer; transition: 0.2s;
+    }
+    .opt:hover { background: #fff2; transform: translateY(-2px); }
+    .score-footer { margin-top: 30px; display: flex; gap: 40px; font-size: 20px; font-weight: 900; }
+
+    /* Navigation */
+    .nav-layer { position: fixed; bottom: 30px; left: 0; right: 0; display: flex; justify-content: center; gap: 20px; z-index: 100; }
+    .nav-btn { 
+      padding: 15px 35px; border-radius: 50px; border: 1px solid #fff3; 
+      background: rgba(255,255,255,0.1); font-weight: bold; cursor: pointer;
+    }
+    .nav-btn.primary { background: var(--orange1); border: none; }
+    .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+<div class="deck">
+
+  <section class="slide active">
+    <div class="frame">
+      <div class="centered-content">
+        <p style="text-transform: uppercase; letter-spacing: 4px; color: var(--orange1) !important;">Mission Day 1</p>
+        <h1>Introduction and Building with Parts</h1>
+        <h2 style="font-size: 28px;">Roblox Studio - Level 1</h2>
+        <img src="https://roboguru-forum-cdn.ruangguru.com//image/e12aaf54-deeb-4f39-9123-6f589cb80c92.png" class="img-main">
+        <button class="nav-btn primary" onclick="move(1)">Mulai Petualangan 🚀</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Apa itu Roblox? 🎮</h2>
+        <p>Roblox adalah platform tempat kamu bisa <b>main game</b> dan juga <b>bikin game</b>. Di sini, kamu bisa membangun dunia 3D, membuat tantangan (obby), dan mencoba game buatanmu sendiri bersama teman-teman! </p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Roblox_Logo_2022.jpg" style="width: 300px; border-radius: 10px; margin: 20px 0;">
+        <p>Bayangkan kamu punya kotak mainan raksasa tanpa batas—itulah Roblox! </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Mengenal Roblox Studio 🛠️</h2>
+        <p>Ini adalah "Dapur Rahasia" para game developer. Dengan Roblox Studio, kamu bisa mulai buat game sederhana seperti jalur obby yang seru. Gak perlu jadi ahli dulu, cukup modal kreativitas!</p>
+        <img src="https://prod.docsiteassets.roblox.com/assets/getting-started/platform-overview/Everything-You-Need.jpg" class="img-main">
+        <p>Misi kita hari ini: <b>"Membuat jalur obby sederhana menggunakan Part dan memastikan bisa dimainkan!"</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 1: Menyiapkan Workspace</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/a33758de-fc92-483a-8687-d88cd377fb34.png" class="img-main">
+        <p>Langkah awal masuk ke dunia pengembangan game: </p>
+        <div class="step-grid">
+          <div class="step-card">1. Buka Roblox Studio</div>
+          <div class="step-card">2. Pilih template Baseplate</div>
+          <div class="step-card">3. Tunggu sampai tampilan 3D muncul</div>
+          <!-- <div class="step-card"><div class="step-num">1</div><p>Buka <b>Roblox Studio</b> </p></div>
+          <div class="step-card"><div class="step-num">2</div><p>Pilih template <b>Baseplate</b> </p></div>
+          <div class="step-card"><div class="step-num">3</div><p>Tunggu sampai tampilan <b>3D</b> muncul </p></div> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 2: Tampilan Utama</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/d8d91b53-395b-48a2-a8a1-407be94f5cb6.png " class="img-main">
+        <p>Di dalam Game Editor, perhatikan tab penting berikut: </p>
+        <div class="step-grid">
+          <div class="step-card"><b>🏚️Home</b><small>Alat dasar (Part, Move, Scale)</small></div>
+          <div class="step-card"><b>📦Model</b><small>Pengaturan objek lebih detail </small></div>
+          <div class="step-card"><b>▶️Test</b><small>Mencoba & menguji game </small></div>
+          <div class="step-card"><b>🌍Explorer</b><small>Daftar semua objek </small></div>
+          <div class="step-card"><b>⚙️Properties</b><small>Detail warna & ukuran </small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 3: Membuat Part</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/8b72eef8-7304-4a6c-afc0-a77c69161444.png " class="img-main">
+        <p>Part adalah balok dasar untuk membangun game di Roblox.</p>
+        <div class="step-grid">
+          <div class="step-card">1. Home → Klik Part</div>
+          <div class="step-card">2. Cari Anchored di Properties</div>
+          <div class="step-card">3. Aktifkan Anchored</div>
+        </div>
+        <p style="color: #ff9999 !important;">⚠️ Penting: Jika tidak di-anchor, Part akan jatuh saat game dijalankan! </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 4: Mengubah Ukuran dan Posisi</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/ac93a4bb-8d4e-4962-9c9d-b5c0cf39f5cc.png " class="img-main">
+        <p>Setelah membuat Part, kamu akan bisa untuk melakukan perubahan pada Part tersebut. Sekarang kita bentuk Part tersebut menjadi jalur obby:</p>
+        <div class="step-grid">
+          <!-- <div class="step-card">Pilih ikon Scale.</div> -->
+          <div class="step-card">1. Perbesar Part menjadi lebih panjang</div>
+          <!-- <div class="step-card">Pilih ikon Move</div> -->
+          <div class="step-card">2. Geser Part sedikit ke depan</div>
+          <div class="step-card">3. Pilih ikon Rotate (jika ingin memutar)</div>
+        </div>
+        <p style="color: #ff9999 !important;">💡 Dalam dunia 3D, semua objek memiliki 3 sumbu: X (kiri–kanan) Y (atas–bawah) Z (depan–belakang)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 5: Mengubah Tampilan Part</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/72793c9a-00a5-48b7-be46-2b9480de2799.png " class="img-main">
+        <p>Selanjutnya, kamu dapat membuat jalur obby menjadi lebih menarik dengan klik salah satu Part. Perhatikan jendela Properties nya dan ubah:</p>
+        <div class="step-grid">
+          <div class="step-card">Color</div>
+          <div class="step-card">Material</div>
+          <div class="step-card">Trasnparency</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 6: Playtest</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/6e7609d9-3698-4a95-ab96-fc7819d97e71.png " class="img-main">
+        <p>Sekarang saatnya mencoba hasilnya.</p>
+        <div class="step-grid">
+          <div class="step-card">Gunakan tombol Play</div>
+          <div class="step-card">Lakukan lompatan dari Part pertama ke terakhir</div>
+          <div class="step-card">Jika ada yang terlalu jauh atau jatuh, perbaiki</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 7: Menyimpan Project</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/116dedab-28e2-4b93-8115-85be87eb8014.png " class="img-main">
+        <p>Untuk memastikan proyek yang tengah kamu kembangkan tersimpan dengan baik, berikut langkah yang bisa dilakukan:</p>
+        <div class="step-grid">
+          <div class="step-card">Pergi ke File</div>
+          <div class="step-card">Pilih Save to Roblox untuk menyimpan project di akun Roblox mu atau Save to File untuk menyimpan nya di perangkat yang sedang digunakan</div>
+          <div class="step-card">Beri nama proyek-mu</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>💡 For Your Knowledge</h2>
+        <p>Smart Screentime</p>
+        <p>Terlalu banyak menghabiskan waktu di depan layar bisa bikin kita kelelahan atau mengganggu tidur. Maka dari itu penting untuk mengatur waktu yang seimbang, kamu bisa tetap sehat sambil mengasah logika coding dan kreativitasmu. Jadi, pastikan tiap menit screen time-mu hari ini jadi karya yang produktif, ya!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame" style="background: linear-gradient(135deg, #1e1b4b, #312e81);">
+      <div class="centered-content">
+        <h1 style="font-size: 72px;">📖 KAMUS CODER</h1>
+        <div class="step-grid" style="grid-template-columns: repeat(2, 1fr); gap: 30px;">
+          <div class="step-card" style="font-size: 24px;"><b>Baseplate</b><small>Template lantai datar kosong </small></div>
+          <div class="step-card" style="font-size: 24px;"><b>Workspace</b><small>Tempat semua objek berada </small></div>
+          <div class="step-card" style="font-size: 24px;"><b>Move/Rotate/Scale</b><small>Pindah / Putar / Ukuran </small></div>
+          <div class="step-card" style="font-size: 24px;"><b>Developer</b><small>Orang yang membuat proyek </small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🎯 Misi Utama (Activity)</h2>
+        <p>Selesaikan tugas wajib ini agar bisa lanjut! </p>
+        <div id="must-do-list">
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Membuka Roblox Studio dan memilih template Baseplate</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Membuat minimal 5 Part</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menyusun 5 Part menjadi jalur yang bisa dilompati</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menggunakan Move, Scale, dan Rotate dengan benar</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Mengaktifkan Anchor pada semua Part</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Mengubah warna atau material minimal pada 2 Part</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Melakukan Playtest dan memastikan jalur bisa dilewati</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menyimpan project ke Roblox atau penyimpanan lokal</span></label>
+        </div>
+        <p id="must-hint" style="color: var(--orange1) !important;">Centang semua untuk membuka tombol "Lanjut"</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🚀 Extra Challenge</h2>
+        <p>Kalau kamu merasa ini mudah, coba lakukan ini: </p>
+        <div class="step-grid">
+          <div class="step-card"><p>Mengatur jarak antar Part dengan tingkat kesulitan bertahap (mudah → sedang → agak sulit) </p></div>
+          <div class="step-card"><p>Menggunakan bentuk selain balok (misalnya cylinder atau wedge) </p></div>
+          <div class="step-card"><p>Menggunakan Snapping agar posisi Part lebih tepat </p></div>
+          <div class="step-card"><p>Membuat satu Part lebih kecil sebagai variasi tantangan </p></div>
+          <div class="step-card"><p>Mengatur tinggi Part agar tidak semuanya sejajar </p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🌟 Explore More</h2>
+        <p>Jadilah kreator tingkat profesional! </p>
+        <div class="step-grid">
+          <div class="step-card"><p>Menambahkan satu Part dengan Transparency berbeda (misalnya efek kaca) </p></div>
+          <div class="step-card"><p>Menggunakan Reflectance untuk membuat efek mengkilap </p></div>
+          <div class="step-card"><p>Mendesain satu Part yang terlihat mudah tapi ternyata lebih sulit (ilusi jarak atau tinggi) </p></div>
+          <div class="step-card"><p>Membuat satu Part “jebakan visual” tanpa membuatnya mustahil </p></div>
+          <div class="step-card"><p>Mengatur kombinasi warna agar jalur obby terlihat lebih profesional </p></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content quiz-container">
+        <h2>Question Time! 🧠</h2>
+        <h3 id="quiz-q" style="font-size: 28px; margin: 20px 0;">Memuat soal...</h3>
+        <div id="quiz-opts"></div>
+        <div class="score-footer">
+          <span style="color: #22c55e !important;">Benar: <span id="s-right">0</span></span>
+          <span style="color: #ef4444 !important;">Salah: <span id="s-wrong">0</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>✅ Self-Check</h2>
+        <p>Pastikan semua sudah siap sebelum mengakhiri sesi: </p>
+        <div class="step-grid">
+          <div class="step-card">Semua Part tidak jatuh saat project dimainkan</div>
+          <div class="step-card">Jalur obby bisa dilewati tanpa ada kerusakan pada jalur</div>
+          <div class="step-card">Sudah menyimpan proyek</div>
+          <div class="step-card">Sudah mencoba mode Test dan Run</div>
+          <div class="step-card">Paham perbedaan Move, Scale, dan Rotate</div>
+
+        </div>
+        <h1 style="margin-top: 40px; color: var(--orange1) !important;">Hebat, Kamu Kreator Sejati! 🏆</h1>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav-layer">
+  <button class="nav-btn" onclick="move(-1)">Kembali</button>
+  <button class="nav-btn primary" id="next-btn" onclick="move(1)">Lanjut</button>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const nextBtn = document.getElementById('next-btn');
+  const mustChecks = document.querySelectorAll('.must-check');
+
+  function move(dir) {
+    if (currentSlide + dir >= 0 && currentSlide + dir < slides.length) {
+      slides[currentSlide].classList.remove('active');
+      currentSlide += dir;
+      slides[currentSlide].classList.add('active');
+      updateNavState();
+    }
+  }
+
+  function updateNavState() {
+    // Lock Slide 8 (Must Do)
+    if (currentSlide === 12) {
+      checkMustDo();
+    } else {
+      nextBtn.disabled = false;
+    }
+
+    if (currentSlide === 15) loadQuiz();
+  }
+
+  // Must Do logic
+  mustChecks.forEach(c => c.addEventListener('change', checkMustDo));
+  function checkMustDo() {
+    if (currentSlide === 12) {
+      const allChecked = Array.from(mustChecks).every(c => c.checked);
+      nextBtn.disabled = !allChecked;
+      document.getElementById('must-hint').style.display = allChecked ? 'none' : 'block';
+    }
+  }
+
+  // Quiz Logic
+  const quizData = [
+    { q: "Apa fungsi Anchored pada sebuah Part? ", o: ["Mengubah warna", "Mengunci objek agar tidak bergerak", "Menghapus objek"], a: 1 },
+    { q: "Jendela yang menampilkan semua objek disebut apa? ", o: ["Toolbox", "Explorer", "Avatar"], a: 1 },
+    { q: "Mode apa yang digunakan untuk mencoba game sebagai pemain? ", o: ["Run", "Test", "View"], a: 1 },
+    { q: "Apa perbedaan Test dan Run? ", o: ["Test tampilkan karakter, Run simulasi", "Run tampilkan karakter, Test tidak", "Sama saja"], a: 0 },
+    { q: "Mengapa testing penting? ", o: ["Agar keren", "Cari & perbaiki kesalahan", "Kecilkan file"], a: 1 }
+  ];
+
+  let quizIdx = 0;
+  let scoreRight = 0;
+  let scoreWrong = 0;
+
+  function loadQuiz() {
+    if (quizIdx >= quizData.length) {
+      document.getElementById('quiz-q').innerText = "Kuis Selesai! Klik Lanjut.";
+      document.getElementById('quiz-opts').innerHTML = "";
+      return;
+    }
+    const data = quizData[quizIdx];
+    document.getElementById('quiz-q').innerText = data.q;
+    const opts = document.getElementById('quiz-opts');
+    opts.innerHTML = "";
+    data.o.forEach((text, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerText = text;
+      b.onclick = () => {
+        if (i === data.a) scoreRight++; else scoreWrong++;
+        document.getElementById('s-right').innerText = scoreRight;
+        document.getElementById('s-wrong').innerText = scoreWrong;
+        quizIdx++;
+        setTimeout(loadQuiz, 500);
+      };
+      opts.appendChild(b);
+    });
+  }
+</script>
+
+</body>
+</html>

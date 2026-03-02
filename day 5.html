@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Roblox Studio Day 5 - Teams and Checkpoints</title>
+  <style>
+    :root {
+      --bgA:#0b1020; --bgB:#131a36; --bgC:#1b0f3b;
+      --ink:#ffffff; --muted:rgba(255,255,255,.8);
+      --orange1:#f6a03a; --orange2:#e37420;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+      --r1:26px;
+    }
+
+    /* Reset & Global Text Color */
+    * { box-sizing: border-box; color: var(--ink) !important; }
+    body, html { 
+      margin: 0; padding: 0; height: 100vh; overflow: hidden; 
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: #070a14;
+    }
+
+    .deck { width: 100vw; height: 100vh; position: relative; }
+    .slide { 
+      display: none; width: 100%; height: 100%; 
+      place-items: center; padding: 40px;
+      background: 
+        radial-gradient(900px 520px at 65% 20%, rgba(130,150,255,.18), transparent 62%),
+        linear-gradient(180deg, #070a14, #0a0f20 45%, #120a2a 85%, #14072b);
+    }
+    .slide.active { display: grid; }
+
+    .frame {
+      width: min(1300px, 95vw);
+      height: min(800px, 90vh);
+      border-radius: var(--r1);
+      border: 1px solid rgba(255,255,255,.15);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      padding: 40px;
+    }
+
+    .centered-content {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      width: 100%; height: 100%;
+      gap: 15px;
+    }
+
+    h1 { font-size: 48px; margin: 0; font-weight: 900; line-height: 1.2; }
+    h2 { font-size: 36px; color: var(--orange1) !important; margin: 5px 0; }
+    p { font-size: 19px; line-height: 1.5; max-width: 900px; margin: 5px auto; }
+
+    /* Image Sizing */
+    .img-main { max-height: 280px; border-radius: 15px; border: 1px solid #fff2; margin: 10px 0; }
+    .img-large { max-height: 420px; width: auto; border-radius: 15px; border: 2px solid var(--orange1); margin: 15px 0; box-shadow: var(--shadow); }
+
+    /* Grid for Steps */
+    .step-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px; width: 100%; margin-top: 15px;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.07); padding: 15px; border-radius: 18px;
+      border: 1px solid #fff1; display: flex; flex-direction: column; align-items: center;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex; align-items: center; gap: 15px; background: #fff1;
+      padding: 12px 25px; border-radius: 50px; width: 100%; max-width: 750px;
+      margin-bottom: 8px; cursor: pointer; transition: 0.2s; text-align: left;
+    }
+    input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--orange1); cursor: pointer; }
+
+    /* Quiz */
+    .quiz-container { width: 100%; max-width: 800px; }
+    .opt { 
+      width: 100%; padding: 15px; margin: 8px 0; border-radius: 12px; 
+      border: 1px solid #fff2; background: #fff1; font-size: 18px;
+      font-weight: bold; cursor: pointer; text-align: left;
+    }
+
+    /* Navigation */
+    .nav-layer { position: fixed; bottom: 30px; left: 0; right: 0; display: flex; justify-content: center; gap: 20px; z-index: 100; }
+    .nav-btn { 
+      padding: 12px 30px; border-radius: 50px; border: 1px solid #fff3; 
+      background: rgba(255,255,255,0.1); font-weight: bold; cursor: pointer;
+    }
+    .nav-btn.primary { background: var(--orange1); border: none; }
+    .nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+<div class="deck">
+
+  <section class="slide active">
+    <div class="frame">
+      <div class="centered-content">
+        <p style="text-transform: uppercase; letter-spacing: 4px; color: var(--orange1) !important;">Mission Day 5</p>
+        <h1>Teams and Checkpoints</h1>
+        <h2>Menyimpan Progress Karakter di Game 🏁</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/207e48da-7622-433e-811c-6634a7395410.png" class="img-main">
+        <button class="nav-btn primary" onclick="move(1)">Mulai Petualangan 🚀</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Pentingnya Checkpoint 🎮</h2>
+        <p>Pernahkah kamu bermain game Obby dan merasa frustasi karena harus mengulang dari awal setelah jatuh di rintangan yang sulit? Sebagai developer, kita harus memikirkan pengalaman pemain agar mereka tidak cepat bosan.</p>
+        <p>Hari ini, kita akan membuat titik simpan otomatis agar pemain bisa melanjutkan progresnya hanya dengan mengatur Properties tanpa perlu menulis script.</p>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/6f87ea22-a734-46f5-a291-a10f07aad441.png" class="img-main">
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 1: Mengenal Teams</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/2e7acb3b-a41d-4fed-8b97-3ca73273c077.png" class="img-large">
+        <div class="step-grid">
+          <div class="step-card"><b>1. Menu Teams</b><br>Pada jendela Explorer, temukan menu Teams dan klik tanda +.</div>
+          <div class="step-card"><b>2. Nama Tim</b><br>Beri nama tim, misalnya: "Tim Merah" atau "Tim Biru".</div>
+          <div class="step-card"><b>3. Auto Assignable</b><br>Atur True hanya pada tim awal agar pemain masuk otomatis.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 2: Menambahkan Checkpoint</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/1d782c11-b422-4841-a8f3-8b4b68dcae34.png" class="img-large">
+        <div class="step-grid">
+          <div class="step-card"><b>1. Tambah Spawn</b><br>Pada Explorer, klik + di Workspace dan pilih Spawn Location.</div>
+          <div class="step-card"><b>2. Samakan Nama</b><br>Disarankan memberi nama Spawn sama dengan nama Tim.</div>
+          <div class="step-card"><b>3. Atur Properties</b><br>Ubah <b>Neutral</b> jadi False & <b>AllowTeamChangeOnTouch</b> jadi True.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 3: Menghubungkan Checkpoints & Teams</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/d43df523-b6e5-4f5d-aa11-4a9d1535b691.png" class="img-large">
+        <div class="step-grid">
+          <div class="step-card"><b>1. Team Color</b><br>Tentukan Team Color yang unik untuk masing-masing tim.</div>
+          <div class="step-card"><b>2. Sinkronkan</b><br>Pastikan Team Color di Spawn sama dengan Team Color di Teams.</div>
+          <div class="step-card"><b>3. Keamanan</b><br>Dengan ini, checkpoint hanya bisa digunakan oleh tim yang relevan.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame" style="background: linear-gradient(135deg, #1e1b4b, #312e81);">
+      <div class="centered-content">
+        <h1 style="font-size: 64px;">📖 KAMUS CODER</h1>
+        <div class="step-grid">
+          <div class="step-card"><b>Auto Assignable</b><small>Pemain otomatis masuk tim saat bergabung.</small></div>
+          <div class="step-card"><b>Spawn Location</b><small>Titik tempat pemain muncul kembali.</small></div>
+          <div class="step-card"><b>Allow Team Change</b><small>Izin ganti tim saat menyentuh objek.</small></div>
+          <div class="step-card"><b>Team Color</b><small>Identitas warna untuk membedakan grup.</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>💡 For Your Knowledge</h2>
+        <p>Menjadi game developer yang produktif bukan berarti harus duduk di depan layar selama berjam-jam tanpa henti. </p>
+        <p>Kualitas karyamu akan lebih baik jika kondisi fisikmu tetap bugar. Biasakan untuk beristirahat sejenak setiap 30–60 menit. Cobalah berdiri, lakukan peregangan singkat, atau sekadar memalingkan mata dari layar. Manajemen waktu yang baik adalah ciri dari developer yang profesional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 4 & 5: Playtest & Simpan 🎮</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/6e7609d9-3698-4a95-ab96-fc7819d97e71.png" class="img-main">
+        <div class="step-grid">
+          <div class="step-card">Klik <b>Play</b> dan coba sengaja jatuh.</div>
+          <div class="step-card">Pastikan kamu muncul di checkpoint terakhir.</div>
+          <div class="step-card">Jangan lupa <b>Save to Roblox</b> proyekmu!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🎯 Activity (Must Do)</h2>
+        <p>Lengkapi sistem tim dan checkpoint ini agar game-mu lebih adil!</p>
+        <div id="must-do-list">
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Membuat minimal 2 Teams di jendela Explorer</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Membuat minimal 2 checkpoint menggunakan Spawn Location</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menghubungkan Team Color antara Teams dan Spawn Location</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Melakukan Playtest dan memastikan checkpoint berfungsi</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menyimpan project ke Roblox atau penyimpanan lokal</span></label>
+        </div>
+        <p id="must-hint" style="color: var(--orange1) !important;">Centang semua untuk membuka tombol "Lanjut"</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🚀 Explore Challenge</h2>
+        <p>Tingkatkan kompleksitas game-mu dengan tantangan ini:</p>
+        <div class="step-grid">
+          <div class="step-card"><p>Membuat lebih dari 3 checkpoint di sepanjang jalur obby.</p></div>
+          <div class="step-card"><p>Mendesain area checkpoint menggunakan 3D Text sebagai petunjuk.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🌟 Explore More</h2>
+        <p>Berikan sentuhan visual profesional pada checkpoint-mu!</p>
+        <div class="step-grid">
+          <div class="step-card"><p>Mendesain checkpoint dengan gabungan beberapa part unik.</p></div>
+          <div class="step-card"><p>Menambahkan efek cahaya atau Particle Emitter pada permukaan checkpoint.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content quiz-container">
+        <h2>Question Time! 🧠</h2>
+        <h3 id="quiz-q" style="font-size: 28px; margin: 20px 0;">Memuat soal...</h3>
+        <div id="quiz-opts" style="width: 100%;"></div>
+        <div style="margin-top: 25px; display: flex; gap: 40px; font-size: 22px; font-weight: 900;">
+          <span style="color: #22c55e !important;">Benar: <span id="s-right">0</span></span>
+          <span style="color: #ef4444 !important;">Salah: <span id="s-wrong">0</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>✅ Self-Check</h2>
+        <p>Pastikan sistem tim kamu sudah dikonfigurasi dengan benar:</p>
+        <div class="step-grid">
+          <div class="step-card">Auto Assignable: True hanya untuk Team Start.</div>
+          <div class="step-card">Allow Team Change on Touch: True pada Spawn.</div>
+          <div class="step-card">Neutral: diatur False pada semua Spawn Checkpoint.</div>
+          <div class="step-card">Pemain respawn di lokasi tim yang sesuai.</div>
+        </div>
+        <h1 style="margin-top: 40px; color: var(--orange1) !important;">Sistem Checkpoint Berhasil! ✨🏆</h1>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav-layer">
+  <button class="nav-btn" onclick="move(-1)">Kembali</button>
+  <button class="nav-btn primary" id="next-btn" onclick="move(1)">Lanjut</button>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const nextBtn = document.getElementById('next-btn');
+  const mustChecks = document.querySelectorAll('.must-check');
+
+  function move(dir) {
+    if (currentSlide + dir >= 0 && currentSlide + dir < slides.length) {
+      slides[currentSlide].classList.remove('active');
+      currentSlide += dir;
+      slides[currentSlide].classList.add('active');
+      updateNavState();
+    }
+  }
+
+  function updateNavState() {
+    if (currentSlide === 8) checkMustDo();
+    else nextBtn.disabled = false;
+    if (currentSlide === 11) loadQuiz();
+  }
+
+  mustChecks.forEach(c => c.addEventListener('change', checkMustDo));
+  function checkMustDo() {
+    if (currentSlide === 8) {
+      const allChecked = Array.from(mustChecks).every(c => c.checked);
+      nextBtn.disabled = !allChecked;
+      document.getElementById('must-hint').style.display = allChecked ? 'none' : 'block';
+    }
+  }
+
+  const quizData = [
+    { q: "Apa yang terjadi jika Allow Team Change on Touch diatur menjadi True?", o: ["Pemain dapat berganti tim saat menyentuh checkpoint", "Pemain hanya ganti tim saat memilih tim baru", "Pemain ganti tim melalui script saja"], a: 0 },
+    { q: "Bagaimana cara memastikan pemain respawn di lokasi tim yang sesuai?", o: ["Hubungkan Team Color dengan SpawnLocation yang sama", "Menambah objek baru setiap respawn", "Memasukkan script khusus"], a: 0 },
+    { q: "Apa fungsi utama Auto Assignable dalam sistem tim?", o: ["Pemain memilih tim manual", "Pemain otomatis masuk tim saat bergabung", "Mengatur warna tim"], a: 1 },
+    { q: "Mengapa Team Color penting dalam pengaturan checkpoint?", o: ["Agar pemain membedakan tim berdasarkan warna", "Memastikan pemain hanya interaksi dengan timnya", "Menentukan posisi spawn"], a: 0 },
+    { q: "Apa yang dimaksud dengan Spawn Location?", o: ["Lokasi pemain muncul kembali setelah respawn", "Objek untuk membuka pintu", "Alat mengubah warna objek"], a: 0 }
+  ];
+
+  let qIdx = 0, sRight = 0, sWrong = 0;
+  function loadQuiz() {
+    if (qIdx >= quizData.length) {
+      document.getElementById('quiz-q').innerText = "Kuis Selesai! Klik Lanjut.";
+      document.getElementById('quiz-opts').innerHTML = "";
+      return;
+    }
+    const data = quizData[qIdx];
+    document.getElementById('quiz-q').innerText = data.q;
+    const opts = document.getElementById('quiz-opts');
+    opts.innerHTML = "";
+    data.o.forEach((text, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerText = text;
+      b.onclick = () => {
+        if (i === data.a) sRight++; else sWrong++;
+        document.getElementById('s-right').innerText = sRight;
+        document.getElementById('s-wrong').innerText = sWrong;
+        qIdx++; setTimeout(loadQuiz, 400);
+      };
+      opts.appendChild(b);
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Roblox Studio Day 2 - Plugin Tools</title>
+  <style>
+    :root {
+      --bgA:#0b1020; --bgB:#131a36; --bgC:#1b0f3b;
+      --ink:#ffffff; --muted:rgba(255,255,255,.8);
+      --orange1:#f6a03a; --orange2:#e37420;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+      --r1:26px;
+    }
+
+    /* Reset & Global Text Color */
+    * { box-sizing: border-box; color: var(--ink) !important; }
+    body, html { 
+      margin: 0; padding: 0; height: 100vh; overflow: hidden; 
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: #070a14;
+    }
+
+    .deck { width: 100vw; height: 100vh; position: relative; }
+    .slide { 
+      display: none; width: 100%; height: 100%; 
+      place-items: center; padding: 40px;
+      background: 
+        radial-gradient(900px 520px at 65% 20%, rgba(130,150,255,.18), transparent 62%),
+        linear-gradient(180deg, #070a14, #0a0f20 45%, #120a2a 85%, #14072b);
+    }
+    .slide.active { display: grid; }
+
+    .frame {
+      width: min(1300px, 95vw);
+      height: min(800px, 90vh);
+      border-radius: var(--r1);
+      border: 1px solid rgba(255,255,255,.15);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      padding: 40px;
+    }
+
+    .centered-content {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      width: 100%; height: 100%;
+      gap: 20px;
+    }
+
+    h1 { font-size: 48px; margin: 0; font-weight: 900; line-height: 1.2; }
+    h2 { font-size: 36px; color: var(--orange1) !important; margin: 10px 0; }
+    p { font-size: 20px; line-height: 1.6; max-width: 850px; margin: 10px auto; }
+
+    .img-main { max-height: 300px; border-radius: 15px; border: 1px solid #fff2; margin: 15px 0; }
+
+    /* Grid for Steps */
+    .step-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px; width: 100%; margin-top: 20px;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.07); padding: 20px; border-radius: 18px;
+      border: 1px solid #fff1; display: flex; flex-direction: column; align-items: center;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex; align-items: center; gap: 15px; background: #fff1;
+      padding: 12px 25px; border-radius: 50px; width: 100%; max-width: 650px;
+      margin-bottom: 8px; cursor: pointer; transition: 0.2s; text-align: left;
+    }
+    input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--orange1); cursor: pointer; }
+
+    /* Quiz */
+    .quiz-container { width: 100%; max-width: 800px; }
+    .opt { 
+      width: 100%; padding: 15px; margin: 8px 0; border-radius: 12px; 
+      border: 1px solid #fff2; background: #fff1; font-size: 18px;
+      font-weight: bold; cursor: pointer; text-align: left;
+    }
+
+    /* Navigation */
+    .nav-layer { position: fixed; bottom: 30px; left: 0; right: 0; display: flex; justify-content: center; gap: 20px; z-index: 100; }
+    .nav-btn { 
+      padding: 12px 30px; border-radius: 50px; border: 1px solid #fff3; 
+      background: rgba(255,255,255,0.1); font-weight: bold; cursor: pointer;
+    }
+    .nav-btn.primary { background: var(--orange1); border: none; }
+    .nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+<div class="deck">
+
+  <section class="slide active">
+    <div class="frame">
+      <div class="centered-content">
+        <p style="text-transform: uppercase; letter-spacing: 4px; color: var(--orange1) !important;">Mission Day 2</p>
+        <h1>Building with Plugin Tools</h1>
+        <h2>Gunakan "Senjata Rahasia" Developer Profesional! 🚀</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/5380c254-d369-4afd-bf81-54556c44f523.png" class="img-main">
+        <button class="nav-btn primary" onclick="move(1)">Ambil Senjatamu 🛠️</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Apa itu Plugin? 🤖</h2>
+        <p>Developer profesional punya "senjata rahasia" supaya kerjaan mereka sepuluh kali lebih cepat dan hasilnya jauh lebih rapi. Senjata itu namanya <b>Plugin</b>.</p>
+        <p>Bayangkan seperti punya asisten pribadi yang membantu kamu memasang teks keren atau menutup celah sulit secara otomatis. Hari ini, kita akan belajar cara memasang dan menggunakan asisten-asisten digital ini di proyekmu!</p>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/b263953c-142c-4055-b64b-b2a6653766a6.png" class="img-main">
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 1: Menginstall Plugin 📥</h2>
+        <p>Sebelum menggunakan plugin, pastikan plugin sudah terpasang pada Game Editor:</p>
+        <div class="step-grid">
+          <div class="step-card"><b>1. Toolbox</b><br>Buka tab Home, pilih Toolbox.</div>
+          <div class="step-card"><b>2. Kategori</b><br>Ubah kategori pada Toolbox menjadi "Plugins".</div>
+          <div class="step-card"><b>3. Cari & Install</b><br>Cari: F3X Building Tools, 3D Text, & GapFill.</div>
+        </div>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/1d00a979-5675-4e54-a19e-d2f80cb5ec01.png" class="img-main">
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>💡 For Your Knowledge</h2>
+        <p>Sama seperti mengunduh aplikasi di HP, saat memilih Plugin, pastikan kamu melihat jumlah <b>Likes</b> dan pembuatnya.</p>
+        <p>Plugin yang populer biasanya lebih aman dan bebas dari bug atau script yang bisa merusak game kamu. Menjadi developer yang cerdas berarti tahu mana alat yang terpercaya untuk mendukung karyamu!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 2: Menggunakan F3X Building Tool 🧱</h2>
+        <p>Plugin F3X membantu memodifikasi objek dengan lebih fleksibel dan cepat.</p>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/436d36f6-669c-46b8-ba71-73228cfa2c0c.png" class="img-main">
+        <div class="step-grid">
+          <div class="step-card">1. Ubah ukuran lebih presisi.</div>
+          <div class="step-card">2. Pindahkan objek dengan kontrol detail.</div>
+          <div class="step-card">3. Ubah warna atau material dengan cepat.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 3: Menggunakan 3D Text Plugin 🔠</h2>
+        <p>Mari coba tambahkan elemen visual pada obby agar lebih menarik.</p>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/ac388796-99a7-445f-9828-9998abaa8a83.png" class="img-main">
+        <div class="step-grid">
+          <div class="step-card"><b>1. Activate</b><br>Gunakan "Activate Cursor" untuk posisi.</div>
+          <div class="step-card"><b>2. Type</b><br>Ketik "Start", "Level 1", atau namamu.</div>
+          <div class="step-card"><b>3. Finalize</b><br>Klik "Finalize" setelah selesai.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 4: Menggunakan GapFill Plugin 🧩</h2>
+        <p>GapFill digunakan untuk mengisi celah (gap) di antara dua objek agar sambungan rapi.</p>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/5189f29e-657b-4337-ad0d-3ca8b6d7319c.png" class="img-main">
+        <div class="step-grid">
+          <div class="step-card"><b>1. Standard Fill</b><br>Mengisi celah bentuk umum.</div>
+          <div class="step-card"><b>2. Advanced Fill</b><br>Kontrol untuk bentuk kompleks.</div>
+          <div class="step-card"><b>3. Double Click</b><br>Klik dua kali pada fill yang dibuat.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame" style="background: linear-gradient(135deg, #1e1b4b, #312e81);">
+      <div class="centered-content">
+        <h1 style="font-size: 72px;">📖 KAMUS CODER</h1>
+        <div class="step-grid" style="grid-template-columns: repeat(2, 1fr); gap: 30px;">
+          <div class="step-card" style="font-size: 24px;"><b>Gap</b><small>Celah atau ruang kosong antara dua objek.</small></div>
+          <div class="step-card" style="font-size: 24px;"><b>3D Text</b><small>Teks berbentuk objek 3D di dunia game.</small></div>
+          <div class="step-card" style="font-size: 24px;"><b>Plugin</b><small>Alat tambahan untuk mempermudah pekerjaan.</small></div>
+          <div class="step-card" style="font-size: 24px;"><b>Toolbox</b><small>Tempat mencari aset dan plugin.</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 5: Playtest & Periksa 🎮</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/6e7609d9-3698-4a95-ab96-fc7819d97e71.png" class="img-main">
+        <div class="step-grid">
+          <div class="step-card">1. Periksa apakah teks terlihat jelas.</div>
+          <div class="step-card">2. Pastikan tidak ada celah yang mengganggu.</div>
+          <div class="step-card">3. Simpan proyekmu (Save to Roblox).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🎯 Misi Utama (Activity)</h2>
+        <p>Lengkapi tugas ini sebelum sesi berakhir! </p>
+        <div id="must-do-list">
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menambahkan dan membuka tab Plugins </span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menggunakan F3X minimal pada 1 objek </span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menambahkan 1 teks 3D di dalam map </span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menggunakan GapFill minimal 1 kali </span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Melakukan Playtest </span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menyimpan Proyek (Save to Roblox) </span></label>
+        </div>
+        <p id="must-hint" style="color: var(--orange1) !important;">Centang semua untuk membuka tombol "Lanjut"</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🚀 Extra Challenge</h2>
+        <p>Buktikan kemampuanmu lebih jauh! </p>
+        <div class="step-grid">
+          <div class="step-card"><p>Desain area start menggunakan 3D Text secara menarik.</p></div>
+          <div class="step-card"><p>Ubah font, style, dan ukuran 3D Text agar bervariasi.</p></div>
+          <div class="step-card"><p>Gunakan F3X untuk menambah variasi bentuk (truss, wedge).</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🌟 Explore More</h2>
+        <p>Jadilah kreator tingkat profesional! </p>
+        <div class="step-grid">
+          <div class="step-card"><p>Membuat Part dengan bentuk unik (pentagon, hexagon, star).</p></div>
+          <div class="step-card"><p>Menambahkan teks instruksi tambahan (misal: "Level 2!") .</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content quiz-container">
+        <h2>Question Time! 🧠</h2>
+        <h3 id="quiz-q" style="font-size: 28px; margin: 20px 0;">Memuat soal...</h3>
+        <div id="quiz-opts" style="width: 100%;"></div>
+        <div style="margin-top: 25px; display: flex; gap: 40px; font-size: 22px; font-weight: 900;">
+          <span style="color: #22c55e !important;">Benar: <span id="s-right">0</span></span>
+          <span style="color: #ef4444 !important;">Salah: <span id="s-wrong">0</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>✅ Self-Check</h2>
+        <p>Pastikan semua sudah siap: </p>
+        <div class="step-grid">
+          <div class="step-card">Plugin terpasang tanpa error.</div>
+          <div class="step-card">Teks 3D terlihat jelas.</div>
+          <div class="step-card">Celah terisi dengan GapFill.</div>
+          <div class="step-card">Playtest & Simpan berhasil.</div>
+        </div>
+        <h1 style="margin-top: 40px; color: var(--orange1) !important;">Hebat! Kamu Siap Menguasai Plugin 🏆</h1>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav-layer">
+  <button class="nav-btn" onclick="move(-1)">Kembali</button>
+  <button class="nav-btn primary" id="next-btn" onclick="move(1)">Lanjut</button>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const nextBtn = document.getElementById('next-btn');
+  const mustChecks = document.querySelectorAll('.must-check');
+
+  function move(dir) {
+    if (currentSlide + dir >= 0 && currentSlide + dir < slides.length) {
+      slides[currentSlide].classList.remove('active');
+      currentSlide += dir;
+      slides[currentSlide].classList.add('active');
+      updateNavState();
+    }
+  }
+
+  function updateNavState() {
+    // Gatekeeper pada slide 10 (Must Do)
+    if (currentSlide === 9) {
+      checkMustDo();
+    } else {
+      nextBtn.disabled = false;
+    }
+    if (currentSlide === 12) loadQuiz();
+  }
+
+  mustChecks.forEach(c => c.addEventListener('change', checkMustDo));
+  function checkMustDo() {
+    if (currentSlide === 9) {
+      const allChecked = Array.from(mustChecks).every(c => c.checked);
+      nextBtn.disabled = !allChecked;
+      document.getElementById('must-hint').style.display = allChecked ? 'none' : 'block';
+    }
+  }
+
+  // Quiz Data 
+  const quizData = [
+    { q: "Apa yang dilakukan plugin di Roblox Studio? ", o: ["Menambah fitur tambahan", "Mengubah tampilan objek", "Membantu mempercepat pembangunan"], a: 0 },
+    { q: "F3X Building Tools membantu kamu dalam hal apa? ", o: ["Menambahkan warna", "Memindahkan objek dengan presisi", "Mengatur tinggi objek"], a: 1 },
+    { q: "Jika ingin menambahkan teks 3D dalam game, plugin mana yang digunakan? ", o: ["3D Text", "F3X", "GapFill"], a: 0 },
+    { q: "Bagaimana cara GapFill Plugin membantu kamu dalam membangun game? ", o: ["Mengisi celah antar objek", "Menambahkan efek suara", "Membuat objek mengkilap"], a: 0 },
+    { q: "Kenapa penting untuk menggunakan plugin yang tepat? ", o: ["Agar game berjalan lebih cepat", "Untuk mempercepat pembangunan dan akurasi", "Agar terlihat cantik"], a: 1 }
+  ];
+
+  let qIdx = 0, sRight = 0, sWrong = 0;
+  function loadQuiz() {
+    if (qIdx >= quizData.length) {
+      document.getElementById('quiz-q').innerText = "Kuis Selesai! Klik Lanjut.";
+      document.getElementById('quiz-opts').innerHTML = "";
+      return;
+    }
+    const data = quizData[qIdx];
+    document.getElementById('quiz-q').innerText = data.q;
+    const opts = document.getElementById('quiz-opts');
+    opts.innerHTML = "";
+    data.o.forEach((text, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerText = text;
+      b.onclick = () => {
+        if (i === data.a) sRight++; else sWrong++;
+        document.getElementById('s-right').innerText = sRight;
+        document.getElementById('s-wrong').innerText = sWrong;
+        qIdx++; setTimeout(loadQuiz, 400);
+      };
+      opts.appendChild(b);
+    });
+  }
+</script>
+</body>
+</html>

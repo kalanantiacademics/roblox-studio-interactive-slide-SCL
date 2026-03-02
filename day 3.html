@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Roblox Studio Day 3 - Building Terrain</title>
+  <style>
+    :root {
+      --bgA:#0b1020; --bgB:#131a36; --bgC:#1b0f3b;
+      --ink:#ffffff; --muted:rgba(255,255,255,.8);
+      --orange1:#f6a03a; --orange2:#e37420;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+      --r1:26px;
+    }
+
+    /* Reset & Global Text Color */
+    * { box-sizing: border-box; color: var(--ink) !important; }
+    body, html { 
+      margin: 0; padding: 0; height: 100vh; overflow: hidden; 
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: #070a14;
+    }
+
+    .deck { width: 100vw; height: 100vh; position: relative; }
+    .slide { 
+      display: none; width: 100%; height: 100%; 
+      place-items: center; padding: 40px;
+      background: 
+        radial-gradient(900px 520px at 65% 20%, rgba(130,150,255,.18), transparent 62%),
+        linear-gradient(180deg, #070a14, #0a0f20 45%, #120a2a 85%, #14072b);
+    }
+    .slide.active { display: grid; }
+
+    .frame {
+      width: min(1300px, 95vw);
+      height: min(800px, 90vh);
+      border-radius: var(--r1);
+      border: 1px solid rgba(255,255,255,.15);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      padding: 40px;
+    }
+
+    .centered-content {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      width: 100%; height: 100%;
+      gap: 15px;
+    }
+
+    h1 { font-size: 48px; margin: 0; font-weight: 900; line-height: 1.2; }
+    h2 { font-size: 36px; color: var(--orange1) !important; margin: 5px 0; }
+    p { font-size: 19px; line-height: 1.5; max-width: 900px; margin: 5px auto; }
+
+    /* Image Sizing */
+    .img-main { max-height: 280px; border-radius: 15px; border: 1px solid #fff2; margin: 10px 0; }
+    .img-large { max-height: 420px; width: auto; border-radius: 15px; border: 2px solid var(--orange1); margin: 15px 0; box-shadow: var(--shadow); }
+
+    /* Grid for Steps */
+    .step-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px; width: 100%; margin-top: 15px;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.07); padding: 15px; border-radius: 18px;
+      border: 1px solid #fff1; display: flex; flex-direction: column; align-items: center;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex; align-items: center; gap: 15px; background: #fff1;
+      padding: 12px 25px; border-radius: 50px; width: 100%; max-width: 700px;
+      margin-bottom: 8px; cursor: pointer; transition: 0.2s; text-align: left;
+    }
+    input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--orange1); cursor: pointer; }
+
+    /* Quiz */
+    .quiz-container { width: 100%; max-width: 800px; }
+    .opt { 
+      width: 100%; padding: 15px; margin: 8px 0; border-radius: 12px; 
+      border: 1px solid #fff2; background: #fff1; font-size: 18px;
+      font-weight: bold; cursor: pointer; text-align: left;
+    }
+
+    /* Navigation */
+    .nav-layer { position: fixed; bottom: 30px; left: 0; right: 0; display: flex; justify-content: center; gap: 20px; z-index: 100; }
+    .nav-btn { 
+      padding: 12px 30px; border-radius: 50px; border: 1px solid #fff3; 
+      background: rgba(255,255,255,0.1); font-weight: bold; cursor: pointer;
+    }
+    .nav-btn.primary { background: var(--orange1); border: none; }
+    .nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+<div class="deck">
+
+  <section class="slide active">
+    <div class="frame">
+      <div class="centered-content">
+        <p style="text-transform: uppercase; letter-spacing: 4px; color: var(--orange1) !important;">Mission Day 3</p>
+        <h1>Building Terrain</h1>
+        <h2>Rancang Gunung, Sungai, dan Lembahmu Sendiri! ⛰️</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/50e8d007-b42e-4f2b-893c-48848dfa149a.jpeg" class="img-main">
+        <button class="nav-btn primary" onclick="move(1)">Mulai Memahat Dunia 🛠️</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Apa itu Terrain Tools? 🌳</h2>
+        <p>Bayangkan kamu punya kemampuan untuk mendesain gunung, mengalirkan air sungai, sampai bikin gurun pasir yang luas cuma dengan beberapa klik.</p>
+        <p>Terrain Tools memungkinkan kamu menciptakan lanskap yang realistis seperti tanah, gunung, atau sungai untuk membuat dunia game kamu lebih hidup.</p>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/bd9050c8-f1a2-40b1-b336-f86b24b94c9b.png" class="img-main">
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 1: Mengenal Terrain Tools</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/0edafccd-aa9d-4439-a97d-4f1dab614465.png" class="img-large">
+        <div class="step-grid">
+          <div class="step-card"><b>1. Buka Proyek</b><br>Buka proyek yang sedang dikerjakan.</div>
+          <div class="step-card"><b>2. Menu Terrain</b><br>Pada tab Home, pilih menu Terrain.</div>
+          <div class="step-card"><b>3. Editor Panel</b><br>Jendela baru akan muncul di sebelah kiri.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 2: Membuat Lanskap (Create)</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/2ec6321a-d6c2-4956-b599-9dbecf4373ea.png" class="img-large">
+        <div class="step-grid">
+          <div class="step-card"><b>1. Tab Create</b><br>Pilih tab Create untuk membuat tanah.</div>
+          <div class="step-card"><b>2. Generate</b><br>Sesuaikan ukuran kubus putih di workspace.</div>
+          <div class="step-card"><b>3. Biomes</b><br>Pilih tema (hutan, gurun, pegunungan).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 3: Modifikasi dengan Edit Tool</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/c69531eb-d487-4788-9345-e5d9f6a2a143.png" class="img-large">
+        <div class="step-grid" style="grid-template-columns: repeat(4, 1fr); font-size: 13px;">
+          <div class="step-card"><b>Sculpt</b><br>Memahat permukaan.</div>
+          <div class="step-card"><b>Smooth</b><br>Menghaluskan tanah.</div>
+          <div class="step-card"><b>Paint</b><br>Ubah tekstur material.</div>
+          <div class="step-card"><b>Flatten</b><br>Meratakan permukaan.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame" style="background: linear-gradient(135deg, #1e1b4b, #312e81);">
+      <div class="centered-content">
+        <h1 style="font-size: 64px;">📖 KAMUS CODER</h1>
+        <div class="step-grid" style="grid-template-columns: repeat(2, 1fr); gap: 30px;">
+          <div class="step-card" style="font-size: 20px;"><b>Biome</b><small>Area dengan tema tertentu (hutan, gurun, pegunungan).</small></div>
+          <div class="step-card" style="font-size: 20px;"><b>Terrain</b><small>Permukaan dunia game seperti tanah, batu, dan air.</small></div>
+        </div>
+        <p style="margin-top: 30px; opacity: 0.9;">💡 <b>FYK:</b> Biome hutan memiliki tanah dan pohon, sementara gurun menggunakan pasir dan batu.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 4: Playtest 🎮</h2>
+        <p>Pastikan kamu memiliki Spawn Location agar pemain tidak muncul di sembarang tempat.</p>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/6e7609d9-3698-4a95-ab96-fc7819d97e71.png" class="img-main">
+        <p>Periksa apakah terrain mudah dinavigasi dan elemen seperti sungai terlihat nyata.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🎯 Activity (Must Do)</h2>
+        <p>Selesaikan tugas wajib ini untuk membangun pemandangan realistis!</p>
+        <div id="must-do-list">
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Membuat lanskap realistis (gunung, sungai, atau lembah)</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menggunakan Generate untuk membuat area besar</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menggunakan Sculpt atau Smooth untuk menghaluskan tanah</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menggunakan Paint untuk material rumput, batu, atau air</span></label>
+        </div>
+        <p id="must-hint" style="color: var(--orange1) !important;">Centang semua untuk membuka tombol "Lanjut"</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🚀 Explore Challenge</h2>
+        <p>Gunakan kreativitasmu untuk tantangan tambahan ini:</p>
+        <div class="step-grid">
+          <div class="step-card"><p>Mendesain terrain dengan tema tertentu (Kutub Utara atau Gurun).</p></div>
+          <div class="step-card"><p>Menggunakan Sea Level untuk mengatur ketinggian air danau.</p></div>
+          <div class="step-card"><p>Menggunakan Flatten untuk membuat platform atau jalan rata.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🌟 Explore More</h2>
+        <p>Jadilah developer profesional dengan fitur lanjut ini:</p>
+        <div class="step-grid">
+          <div class="step-card"><p>Ciptakan terasering atau tanah miring yang menantang gerakan pemain.</p></div>
+          <div class="step-card"><p>Ubah warna air, tinggi rumput, dan transparansi air agar realistis.</p></div>
+          <div class="step-card"><p>Menyusun area air untuk tantangan lompatan batu.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content quiz-container">
+        <h2>Question Time! 🧠</h2>
+        <h3 id="quiz-q" style="font-size: 28px; margin: 20px 0;">Memuat soal...</h3>
+        <div id="quiz-opts" style="width: 100%;"></div>
+        <div style="margin-top: 25px; display: flex; gap: 40px; font-size: 22px; font-weight: 900;">
+          <span style="color: #22c55e !important;">Benar: <span id="s-right">0</span></span>
+          <span style="color: #ef4444 !important;">Salah: <span id="s-wrong">0</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>💡 For Your Knowledge</h2>
+        <p>Saat asyik membangun dunia yang luas, perlu diingat bahwa apa yang kita buat di dunia digital itu mencerminkan diri kita.</p>
+        <p>Sebagai developer keren, pastikan dunia game yang kamu bangun itu positif dan aman buat siapa saja. Hindari membuat konten yang menyinggung atau merugikan orang lain. Kreativitas yang hebat adalah kreativitas yang membawa dampak baik buat pemain mu!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>✅ Self-Check</h2>
+        <p>Pastikan duniamu sudah siap:</p>
+        <div class="step-grid">
+          <div class="step-card">Terrain dibuat dengan Generate, Sculpt, Smooth & Paint</div>
+          <div class="step-card">Gunung dan sungai berfungsi dengan baik</div>
+          <div class="step-card">Sudah menambahkan Spawn Location</div>
+          <div class="step-card">Playtest memastikan navigasi lancar</div>
+        </div>
+        <h1 style="margin-top: 40px; color: var(--orange1) !important;">Dunia Digitalmu Telah Hidup! 🌍</h1>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav-layer">
+  <button class="nav-btn" onclick="move(-1)">Kembali</button>
+  <button class="nav-btn primary" id="next-btn" onclick="move(1)">Lanjut</button>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const nextBtn = document.getElementById('next-btn');
+  const mustChecks = document.querySelectorAll('.must-check');
+
+  function move(dir) {
+    if (currentSlide + dir >= 0 && currentSlide + dir < slides.length) {
+      slides[currentSlide].classList.remove('active');
+      currentSlide += dir;
+      slides[currentSlide].classList.add('active');
+      updateNavState();
+    }
+  }
+
+  function updateNavState() {
+    if (currentSlide === 7) checkMustDo();
+    else nextBtn.disabled = false;
+    if (currentSlide === 10) loadQuiz();
+  }
+
+  mustChecks.forEach(c => c.addEventListener('change', checkMustDo));
+  function checkMustDo() {
+    if (currentSlide === 7) {
+      const allChecked = Array.from(mustChecks).every(c => c.checked);
+      nextBtn.disabled = !allChecked;
+      document.getElementById('must-hint').style.display = allChecked ? 'none' : 'block';
+    }
+  }
+
+  const quizData = [
+    { q: "Apa yang dilakukan Sculpt Tool pada terrain?", o: ["Mengubah warna objek", "Membentuk atau mengubah permukaan tanah", "Menambahkan objek baru"], a: 1 },
+    { q: "Jika ingin membuat sungai, alat mana yang digunakan untuk mengubah tinggi tanah?", o: ["Sculpt", "Smooth", "Flatten"], a: 0 },
+    { q: "Apa yang dimaksud dengan Biome pada pembuatan terrain?", o: ["Area dengan tema tertentu", "Material pada terrain", "Alat memahat"], a: 0 },
+    { q: "Kenapa Playtest penting setelah membuat terrain?", o: ["Melihat apakah terrain bisa dilompati", "Memastikan visual menarik", "Menghapus error"], a: 0 },
+    { q: "Apa yang bisa kamu lakukan dengan Paint Tool pada terrain?", o: ["Mengganti material pada terrain", "Menambahkan suara", "Mengubah warna langit"], a: 0 }
+  ];
+
+  let qIdx = 0, sRight = 0, sWrong = 0;
+  function loadQuiz() {
+    if (qIdx >= quizData.length) {
+      document.getElementById('quiz-q').innerText = "Kuis Selesai! Klik Lanjut.";
+      document.getElementById('quiz-opts').innerHTML = "";
+      return;
+    }
+    const data = quizData[qIdx];
+    document.getElementById('quiz-q').innerText = data.q;
+    const opts = document.getElementById('quiz-opts');
+    opts.innerHTML = "";
+    data.o.forEach((text, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerText = text;
+      b.onclick = () => {
+        if (i === data.a) sRight++; else sWrong++;
+        document.getElementById('s-right').innerText = sRight;
+        document.getElementById('s-wrong').innerText = sWrong;
+        qIdx++; setTimeout(loadQuiz, 400);
+      };
+      opts.appendChild(b);
+    });
+  }
+</script>
+</body>
+</html>

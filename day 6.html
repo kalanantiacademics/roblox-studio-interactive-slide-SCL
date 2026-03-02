@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Roblox Studio Day 6 - Making Obby Game</title>
+  <style>
+    :root {
+      --bgA:#0b1020; --bgB:#131a36; --bgC:#1b0f3b;
+      --ink:#ffffff; --muted:rgba(255,255,255,.8);
+      --orange1:#f6a03a; --orange2:#e37420;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+      --r1:26px;
+    }
+
+    /* Reset & Global Text Color */
+    * { box-sizing: border-box; color: var(--ink) !important; }
+    body, html { 
+      margin: 0; padding: 0; height: 100vh; overflow: hidden; 
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: #070a14;
+    }
+
+    .deck { width: 100vw; height: 100vh; position: relative; }
+    .slide { 
+      display: none; width: 100%; height: 100%; 
+      place-items: center; padding: 40px;
+      background: 
+        radial-gradient(900px 520px at 65% 20%, rgba(130,150,255,.18), transparent 62%),
+        linear-gradient(180deg, #070a14, #0a0f20 45%, #120a2a 85%, #14072b);
+    }
+    .slide.active { display: grid; }
+
+    .frame {
+      width: min(1300px, 95vw);
+      height: min(800px, 90vh);
+      border-radius: var(--r1);
+      border: 1px solid rgba(255,255,255,.15);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      padding: 40px;
+    }
+
+    .centered-content {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      width: 100%; height: 100%;
+      gap: 15px;
+    }
+
+    h1 { font-size: 48px; margin: 0; font-weight: 900; line-height: 1.2; }
+    h2 { font-size: 36px; color: var(--orange1) !important; margin: 5px 0; }
+    p { font-size: 19px; line-height: 1.5; max-width: 900px; margin: 5px auto; }
+
+    /* Image Sizing */
+    .img-main { max-height: 280px; border-radius: 15px; border: 1px solid #fff2; margin: 10px 0; }
+    .img-large { max-height: 420px; width: auto; border-radius: 15px; border: 2px solid var(--orange1); margin: 15px 0; box-shadow: var(--shadow); }
+
+    /* Grid for Steps */
+    .step-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px; width: 100%; margin-top: 15px;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.07); padding: 15px; border-radius: 18px;
+      border: 1px solid #fff1; display: flex; flex-direction: column; align-items: center;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex; align-items: center; gap: 15px; background: #fff1;
+      padding: 12px 25px; border-radius: 50px; width: 100%; max-width: 750px;
+      margin-bottom: 8px; cursor: pointer; transition: 0.2s; text-align: left;
+    }
+    input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--orange1); cursor: pointer; }
+
+    /* Quiz */
+    .quiz-container { width: 100%; max-width: 800px; }
+    .opt { 
+      width: 100%; padding: 15px; margin: 8px 0; border-radius: 12px; 
+      border: 1px solid #fff2; background: #fff1; font-size: 18px;
+      font-weight: bold; cursor: pointer; text-align: left;
+    }
+
+    /* Navigation */
+    .nav-layer { position: fixed; bottom: 30px; left: 0; right: 0; display: flex; justify-content: center; gap: 20px; z-index: 100; }
+    .nav-btn { 
+      padding: 12px 30px; border-radius: 50px; border: 1px solid #fff3; 
+      background: rgba(255,255,255,0.1); font-weight: bold; cursor: pointer;
+    }
+    .nav-btn.primary { background: var(--orange1); border: none; }
+    .nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+<div class="deck">
+
+  <section class="slide active">
+    <div class="frame">
+      <div class="centered-content">
+        <p style="text-transform: uppercase; letter-spacing: 4px; color: var(--orange1) !important;">Mission Day 6</p>
+        <h1>Making Obby Game</h1>
+        <h2>Mulai Menyelesaikan Game Obby! 🏁</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/0e460913-65f9-4444-a079-e24ca424ab5a.png" class="img-main">
+        <button class="nav-btn primary" onclick="move(1)">Publikasikan Karyamu 🚀</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Siap Menjadi Game Developer? 🛠️</h2>
+        <p>Selamat! Kamu telah mempelajari banyak hal penting mulai dari menyusun Part, mendesain Terrain, mengatur Cahaya, hingga membuat Checkpoint.</p>
+        <p>Sekarang saatnya menyatukan semuanya menjadi satu game utuh yang seru dan siap dimainkan orang lain di seluruh dunia. Hari ini kita akan fokus pada finalisasi dan publikasi game-mu ke Roblox!</p>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/52f95feb-0397-498f-a110-05a8395ef626.png" class="img-main">
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 1: Finalisasi Layout Game</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/fff53c5e-4c12-4350-8296-eeb3e26cd939.png" class="img-large">
+        <div class="step-grid">
+          <div class="step-card"><b>1. Periksa Part</b><br>Pastikan semua part sudah di-anchor agar tidak jatuh saat dimainkan.</div>
+          <div class="step-card"><b>2. Cek Checkpoint</b><br>Pastikan Spawn Location berfungsi di setiap level rintangan.</div>
+          <div class="step-card"><b>3. Visual</b><br>Hiasi game-mu dengan Terrain dan Lighting yang menarik.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 2: Pengujian Game</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/a329141a-aa88-4d9e-b8a3-51ca4e3ca8fb.png  " class="img-large">
+        <div class="step-grid">
+          <div class="step-card"><b>1.</b><br>Pastikan semua rintangan bisa dilewati dengan lancar oleh pemain, tanpa ada yang terlalu sulit atau mustahil (misalnya, loncatan yang tidak mungkin dilakukan).</div>
+          <div class="step-card"><b>2.</b><br>Periksa apakah checkpoint bekerja dengan baik, artinya pemain bisa respawn di tempat yang sesuai setelah gagal.</div>
+          <div class="step-card"><b>3.</b><br>Uji interaktivitas dan pastikan tombol atau objek yang bergerak berfungsi dengan benar.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 3: Publikasi ke Roblox</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/116dedab-28e2-4b93-8115-85be87eb8014.png" class="img-large">
+        <div class="step-grid">
+          <div class="step-card"><b>1. Klik Publish</b><br>Pilih File → Publish to Roblox.</div>
+          <div class="step-card"><b>2. Konfirmasi</b><br>Tunggu proses upload hingga muncul notifikasi sukses.</div>
+          <div class="step-card"><b>3. Mainkan!</b><br>Game kamu sekarang tersedia di platform Roblox.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>💡 For Your Knowledge: Obby Balance</h2>
+        <div class="step-card" style="max-width: 850px; padding: 30px; border: 1px solid var(--orange1);">
+            <p style="font-size: 21px; text-align: justify;">"Obby adalah salah satu jenis game yang menguji ketangkasan pemain, sehingga keseimbangan antara tantangan dan kesulitan sangat penting. Memastikan part dan checkpoint terhubung dengan baik akan meningkatkan pengalaman bermain."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>💡 For Your Knowledge: Developer Cerdas</h2>
+        <div class="step-card" style="max-width: 850px; padding: 30px; border: 1px solid var(--orange1); text-align: left;">
+            <p style="font-size: 19px; margin-bottom: 15px;">Saat kamu menekan tombol Publish, gamemu terbuka untuk publik. Ingatlah dua hal penting:</p>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 15px;">🛡️ <b>Jaga Identitas:</b> Jangan mencantumkan informasi pribadi (seperti alamat rumah atau nomor telepon) di deskripsi game atau script.</li>
+                <li>💬 <b>Etika Komentar:</b> Tanggapi masukan pemain dengan sopan. Kritik adalah cara terbaik membuat gamemu jauh lebih hebat!</li>
+            </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>💡 For Your Knowledge: Setelah Publish</h2>
+        <div class="step-card" style="max-width: 850px; padding: 30px; border: 1px solid var(--orange1);">
+            <p style="font-size: 21px; text-align: justify;">"Setelah publish, game kamu akan tersedia untuk dimainkan oleh semua orang di Roblox. Jangan lupa untuk memeriksa apakah ada feedback dari pemain, karena ini bisa membantu kamu meningkatkan game selanjutnya. Menjadi developer yang sukses dimulai dari menjadi pengguna internet yang bijak!"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame" style="background: linear-gradient(135deg, #1e1b4b, #312e81);">
+      <div class="centered-content">
+        <h1 style="font-size: 64px;">📖 KAMUS CODER</h1>
+        <div class="step-grid">
+          <div class="step-card"><b>Publish</b><small>Proses mengunggah game ke platform Roblox.</small></div>
+          <div class="step-card"><b>Description</b><small>Teks penjelasan tentang cara bermain game-mu.</small></div>
+          <div class="step-card"><b>Finalize</b><small>Tahap akhir memastikan semua elemen berfungsi.</small></div>
+          <div class="step-card"><b>Feedback</b><small>Masukan atau saran dari pemain game.</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🎯 Activity (Must Do)</h2>
+        <p>Luncurkan game pertama kamu sekarang!</p>
+        <div id="must-do-list">
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menyelesaikan seluruh rintangan (minimal 3 level/area)</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menghubungkan setidaknya 2 checkpoint dengan benar</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Mengatur judul dan deskripsi game di Game Settings</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Melakukan Publish to Roblox</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Melakukan Playtest terakhir secara menyeluruh</span></label>
+        </div>
+        <p id="must-hint" style="color: var(--orange1) !important;">Centang semua untuk membuka tombol "Lanjut"</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🚀 Explore Challenge</h2>
+        <p>Tingkatkan kualitas game-mu sebelum dipromosikan:</p>
+        <div class="step-grid">
+          <div class="step-card"><p>Membuat gambar ikon game sederhana menggunakan screenshot area terbaik.</p></div>
+          <div class="step-card"><p>Mengatur pencahayaan yang berubah saat pemain pindah area rintangan.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🌟 Explore More</h2>
+        <p>Tambahkan detail profesional untuk pemainmu!</p>
+        <div class="step-grid">
+          <div class="step-card"><p>Menambahkan papan informasi (3D Text) berisi tips melewati rintangan sulit.</p></div>
+          <div class="step-card"><p>Mendesain area "Victory" di akhir obby dengan efek particle.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content quiz-container">
+        <h2>Question Time! 🧠</h2>
+        <h3 id="quiz-q" style="font-size: 28px; margin: 20px 0;">Memuat soal...</h3>
+        <div id="quiz-opts" style="width: 100%;"></div>
+        <div style="margin-top: 25px; display: flex; gap: 40px; font-size: 22px; font-weight: 900;">
+          <span style="color: #22c55e !important;">Benar: <span id="s-right">0</span></span>
+          <span style="color: #ef4444 !important;">Salah: <span id="s-wrong">0</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>✅ Self-Check</h2>
+        <p>Pastikan karyamu sudah siap tayang:</p>
+        <div class="step-grid">
+          <div class="step-card">Semua rintangan bisa dilewati (tidak mustahil).</div>
+          <div class="step-card">Checkpoint menyimpan progress pemain.</div>
+          <div class="step-card">Tidak ada informasi pribadi di deskripsi.</div>
+          <div class="step-card">Game berhasil di-Publish ke platform Roblox.</div>
+        </div>
+        <h1 style="margin-top: 40px; color: var(--orange1) !important;">Selamat, Kamu Resmi Menjadi Developer! 🏆🏆🏆</h1>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav-layer">
+  <button class="nav-btn" onclick="move(-1)">Kembali</button>
+  <button class="nav-btn primary" id="next-btn" onclick="move(1)">Lanjut</button>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const nextBtn = document.getElementById('next-btn');
+  const mustChecks = document.querySelectorAll('.must-check');
+
+  function move(dir) {
+    if (currentSlide + dir >= 0 && currentSlide + dir < slides.length) {
+      slides[currentSlide].classList.remove('active');
+      currentSlide += dir;
+      slides[currentSlide].classList.add('active');
+      updateNavState();
+    }
+  }
+
+  function updateNavState() {
+    if (currentSlide === 9) checkMustDo();
+    else nextBtn.disabled = false;
+    if (currentSlide === 12) loadQuiz();
+  }
+
+  mustChecks.forEach(c => c.addEventListener('change', checkMustDo));
+  function checkMustDo() {
+    if (currentSlide === 9) {
+      const allChecked = Array.from(mustChecks).every(c => c.checked);
+      nextBtn.disabled = !allChecked;
+      document.getElementById('must-hint').style.display = allChecked ? 'none' : 'block';
+    }
+  }
+
+  const quizData = [
+    { q: "Apa fungsi utama dari menekan tombol 'Publish to Roblox'?", o: ["Menghapus game dari komputer", "Membuat game tersedia untuk dimainkan secara publik", "Mengganti warna seluruh part"], a: 1 },
+    { q: "Informasi apa yang dilarang dicantumkan dalam deskripsi game?", o: ["Cara bermain game", "Cerita tentang map", "Informasi pribadi seperti nomor HP"], a: 2 },
+    { q: "Apa yang harus dilakukan jika mendapatkan feedback/kritik dari pemain?", o: ["Menghapus game", "Menanggapinya dengan sopan untuk perbaikan", "Memarahi pemain tersebut"], a: 1 },
+    { q: "Di mana kita bisa mengatur judul dan target perangkat (device)?", o: ["Toolbox", "Terrain Editor", "Game Settings"], a: 2 },
+    { q: "Kenapa keseimbangan tingkat kesulitan (balance) penting dalam Obby?", o: ["Agar pemain tidak bosan atau menyerah", "Supaya loading game lebih cepat", "Agar part tidak bergerak"], a: 0 }
+  ];
+
+  let qIdx = 0, sRight = 0, sWrong = 0;
+  function loadQuiz() {
+    if (qIdx >= quizData.length) {
+      document.getElementById('quiz-q').innerText = "Kuis Selesai! Klik Lanjut.";
+      document.getElementById('quiz-opts').innerHTML = "";
+      return;
+    }
+    const data = quizData[qIdx];
+    document.getElementById('quiz-q').innerText = data.q;
+    const opts = document.getElementById('quiz-opts');
+    opts.innerHTML = "";
+    data.o.forEach((text, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerText = text;
+      b.onclick = () => {
+        if (i === data.a) sRight++; else sWrong++;
+        document.getElementById('s-right').innerText = sRight;
+        document.getElementById('s-wrong').innerText = sWrong;
+        qIdx++; setTimeout(loadQuiz, 400);
+      };
+      opts.appendChild(b);
+    });
+  }
+</script>
+</body>
+</html>

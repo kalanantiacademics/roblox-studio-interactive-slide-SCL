@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Roblox Studio Day 4 - Lighting Environment</title>
+  <style>
+    :root {
+      --bgA:#0b1020; --bgB:#131a36; --bgC:#1b0f3b;
+      --ink:#ffffff; --muted:rgba(255,255,255,.8);
+      --orange1:#f6a03a; --orange2:#e37420;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+      --r1:26px;
+    }
+
+    /* Reset & Global Text Color */
+    * { box-sizing: border-box; color: var(--ink) !important; }
+    body, html { 
+      margin: 0; padding: 0; height: 100vh; overflow: hidden; 
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: #070a14;
+    }
+
+    .deck { width: 100vw; height: 100vh; position: relative; }
+    .slide { 
+      display: none; width: 100%; height: 100%; 
+      place-items: center; padding: 40px;
+      background: 
+        radial-gradient(900px 520px at 65% 20%, rgba(130,150,255,.18), transparent 62%),
+        linear-gradient(180deg, #070a14, #0a0f20 45%, #120a2a 85%, #14072b);
+    }
+    .slide.active { display: grid; }
+
+    .frame {
+      width: min(1300px, 95vw);
+      height: min(800px, 90vh);
+      border-radius: var(--r1);
+      border: 1px solid rgba(255,255,255,.15);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      padding: 40px;
+    }
+
+    .centered-content {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      width: 100%; height: 100%;
+      gap: 15px;
+    }
+
+    h1 { font-size: 48px; margin: 0; font-weight: 900; line-height: 1.2; }
+    h2 { font-size: 36px; color: var(--orange1) !important; margin: 5px 0; }
+    p { font-size: 19px; line-height: 1.5; max-width: 900px; margin: 5px auto; }
+
+    /* Image Sizing */
+    .img-main { max-height: 280px; border-radius: 15px; border: 1px solid #fff2; margin: 10px 0; }
+    .img-large { max-height: 420px; width: auto; border-radius: 15px; border: 2px solid var(--orange1); margin: 15px 0; box-shadow: var(--shadow); }
+
+    /* Grid for Steps */
+    .step-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px; width: 100%; margin-top: 15px;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.07); padding: 15px; border-radius: 18px;
+      border: 1px solid #fff1; display: flex; flex-direction: column; align-items: center;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex; align-items: center; gap: 15px; background: #fff1;
+      padding: 12px 25px; border-radius: 50px; width: 100%; max-width: 700px;
+      margin-bottom: 8px; cursor: pointer; transition: 0.2s; text-align: left;
+    }
+    input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--orange1); cursor: pointer; }
+
+    /* Quiz */
+    .quiz-container { width: 100%; max-width: 800px; }
+    .opt { 
+      width: 100%; padding: 15px; margin: 8px 0; border-radius: 12px; 
+      border: 1px solid #fff2; background: #fff1; font-size: 18px;
+      font-weight: bold; cursor: pointer; text-align: left;
+    }
+
+    /* Navigation */
+    .nav-layer { position: fixed; bottom: 30px; left: 0; right: 0; display: flex; justify-content: center; gap: 20px; z-index: 100; }
+    .nav-btn { 
+      padding: 12px 30px; border-radius: 50px; border: 1px solid #fff3; 
+      background: rgba(255,255,255,0.1); font-weight: bold; cursor: pointer;
+    }
+    .nav-btn.primary { background: var(--orange1); border: none; }
+    .nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+<div class="deck">
+
+  <section class="slide active">
+    <div class="frame">
+      <div class="centered-content">
+        <p style="text-transform: uppercase; letter-spacing: 4px; color: var(--orange1) !important;">Mission Day 4</p>
+        <h1>Lighting Environment</h1>
+        <h2>Bangun Atmosfer di Dalam Kreasi-mu! ✨</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/b6ca5130-fcf2-4fdc-84a7-ae04cbd01d63.jpg" class="img-main">
+        <button class="nav-btn primary" onclick="move(1)">Mulai Misi 🚀</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Apa itu Lighting Environment? 💡</h2>
+        <p>Pernah nggak kamu merasa takut atau malah semangat cuma karena warna langit di game? Hari ini kita nggak cuma membangun bentuk, tapi membangun "perasaan".</p>
+        <p>Dengan Lighting Tools, kamu dapat mengubah siang yang cerah menjadi malam yang misterius, atau sore hari yang estetik cuma dengan mengatur beberapa angka.</p>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/7ecef206-822b-4dfc-b223-cb48e2875faf.png" class="img-main">
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 1: Mengenal Lighting Tools</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/77d764cf-94c1-452a-876f-ee60424adca2.png" class="img-large">
+        <div class="step-grid">
+          <div class="step-card"><b>1. Buka Proyek</b><br>Buka proyek yang sedang dikerjakan di Roblox Studio.</div>
+          <div class="step-card"><b>2. Explorer</b><br>Pilih <b>Lighting</b> pada jendela Explorer.</div>
+          <div class="step-card"><b>3. Properties</b><br>Perhatikan berbagai properti yang muncul untuk diubah.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 2: Mengubah Properties Lighting</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/2555cefe-b4d9-4ef7-a4c4-b7d032d37dd6.png" class="img-large">
+        <div class="step-grid">
+          <div class="step-card"><b>Ambient</b><br>Sesuaikan warna cahaya latar belakang.</div>
+          <div class="step-card"><b>Brightness</b><br>Mengatur seberapa terang seluruh dunia game.</div>
+          <div class="step-card"><b>TimeOfDay</b><br>Mengatur waktu hari (siang/malam).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 3: Menggunakan Lighting Effects</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/071f2616-07db-4202-9d37-4068b19b175b.png" class="img-large">
+        <div class="step-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="step-card"><b>SunRays</b><br>Menambah efek sinar matahari alami.</div>
+          <div class="step-card"><b>Bloom</b><br>Membuat cahaya pada objek lebih berkilau.</div>
+          <div class="step-card"><b>ColorCorrection</b><br>Mengubah kontras dan saturasi warna.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 4: Spotlight, PointLight, & SurfaceLight</h2>
+        <p>Gunakan jenis lampu ini untuk memberi pencahayaan pada objek tertentu:</p>
+        <div class="step-grid">
+          <div class="step-card"><b>SpotLight</b><br>Cahaya berbentuk kerucut untuk fokus pada satu area.</div>
+          <div class="step-card"><b>PointLight</b><br>Cahaya merata dari satu titik (seperti lampu gantung).</div>
+          <div class="step-card"><b>SurfaceLight</b><br>Cahaya dari permukaan objek (seperti layar komputer).</div>
+        </div>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/2fee6ade-d674-4d24-9d00-2789ee2525d2.png" class="img-main">
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame" style="background: linear-gradient(135deg, #1e1b4b, #312e81);">
+      <div class="centered-content">
+        <h1 style="font-size: 64px;">📖 KAMUS CODER</h1>
+        <div class="step-card" style="font-size: 20px; max-width: 800px;">
+          <b>Lighting Tools</b>
+          <small>Alat di Roblox Studio untuk mengatur pencahayaan dunia game, termasuk penyesuaian warna, intensitas, dan efek pencahayaan.</small>
+        </div>
+        <p style="margin-top: 30px; opacity: 0.9;">💡 <b>FYK:</b> Pencahayaan yang baik mengubah seluruh nuansa permainan. Cahaya terang terasa ceria, sedangkan cahaya redup menambah kesan misterius.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>💡 For Your Knowledge</h2>
+        <p>Sama seperti kita mengatur suasana di game agar nyaman bagi pemain, penting juga untuk menjaga suasana di kolom komentar atau saat chatting di internet.</p>
+        <p> Gunakan bahasa yang positif dan tidak memancing pertengkaran. Ingat, developer yang hebat adalah mereka yang bisa menciptakan lingkungan (baik di dalam game maupun di komunitas) yang ramah dan bikin orang lain betah!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>Tahap 5: Playtest 🎮</h2>
+        <img src="https://uob-1328237036.cos.ap-singapore.myqcloud.com//file-uploader/images/6e7609d9-3698-4a95-ab96-fc7819d97e71.png" class="img-main">
+        <div class="step-grid">
+          <div class="step-card">Klik <b>Play</b> untuk melihat fungsi pencahayaan.</div>
+          <div class="step-card">Periksa apakah cahaya dan bayangan terlihat alami.</div>
+          <div class="step-card">Pastikan atmosfer mendukung tema game kamu.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🎯 Activity (Must Do)</h2>
+        <p>Lengkapi misi pencahayaan ini untuk membangun suasana game!</p>
+        <div id="must-do-list">
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Mengubah Properties Ambient, Brightness, atau TimeOfDay</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Membuat objek bercahaya dengan SpotLight/PointLight/SurfaceLight</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Melakukan Playtest untuk memeriksa hasil pencahayaan</span></label>
+          <label class="check-item"><input type="checkbox" class="must-check"> <span>Menyimpan project ke Roblox atau penyimpanan lokal</span></label>
+        </div>
+        <p id="must-hint" style="color: var(--orange1) !important;">Centang semua untuk membuka tombol "Lanjut"</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🚀 Explore Challenge</h2>
+        <p>Buktikan kreativitasmu dengan tantangan ini:</p>
+        <div class="step-grid">
+          <div class="step-card"><p>Menambahkan Lighting Effects seperti SunRays atau Bloom.</p></div>
+          <div class="step-card"><p>Memberi pencahayaan terfokus pada objek penting (lobby/level).</p></div>
+          <div class="step-card"><p>Menggunakan warna cahaya yang kontras untuk menandai jalan.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>🌟 Explore More</h2>
+        <p>Jadilah ahli atmosfer tingkat profesional!</p>
+        <div class="step-grid">
+          <div class="step-card"><p>Memanfaatkan ColorCorrection untuk mengubah warna keseluruhan tema.</p></div>
+          <div class="step-card"><p>Menerapkan area terang untuk jalur aman dan redup untuk area rahasia.</p></div>
+          <div class="step-card"><p>Mengatur bayangan global agar terlihat lebih dramatis.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content quiz-container">
+        <h2>Question Time! 🧠</h2>
+        <h3 id="quiz-q" style="font-size: 28px; margin: 20px 0;">Memuat soal...</h3>
+        <div id="quiz-opts" style="width: 100%;"></div>
+        <div style="margin-top: 25px; display: flex; gap: 40px; font-size: 22px; font-weight: 900;">
+          <span style="color: #22c55e !important;">Benar: <span id="s-right">0</span></span>
+          <span style="color: #ef4444 !important;">Salah: <span id="s-wrong">0</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="centered-content">
+        <h2>✅ Self-Check</h2>
+        <p>Pastikan atmosfer game kamu sudah siap:</p>
+        <div class="step-grid">
+          <div class="step-card">Properties sudah diubah sesuai tema.</div>
+          <div class="step-card">Lampu fokus (Spotlight/Point) sudah terpasang.</div>
+          <div class="step-card">Pencahayaan terlihat alami di Playtest.</div>
+          <div class="step-card">Proyek sudah tersimpan dengan benar.</div>
+        </div>
+        <h1 style="margin-top: 40px; color: var(--orange1) !important;">Atmosfer Game-mu Sekarang Keren! ✨🏆</h1>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav-layer">
+  <button class="nav-btn" onclick="move(-1)">Kembali</button>
+  <button class="nav-btn primary" id="next-btn" onclick="move(1)">Lanjut</button>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const nextBtn = document.getElementById('next-btn');
+  const mustChecks = document.querySelectorAll('.must-check');
+
+  function move(dir) {
+    if (currentSlide + dir >= 0 && currentSlide + dir < slides.length) {
+      slides[currentSlide].classList.remove('active');
+      currentSlide += dir;
+      slides[currentSlide].classList.add('active');
+      updateNavState();
+    }
+  }
+
+  function updateNavState() {
+    if (currentSlide === 9) checkMustDo();
+    else nextBtn.disabled = false;
+    if (currentSlide === 12) loadQuiz();
+  }
+
+  mustChecks.forEach(c => c.addEventListener('change', checkMustDo));
+  function checkMustDo() {
+    if (currentSlide === 9) {
+      const allChecked = Array.from(mustChecks).every(c => c.checked);
+      nextBtn.disabled = !allChecked;
+      document.getElementById('must-hint').style.display = allChecked ? 'none' : 'block';
+    }
+  }
+
+  const quizData = [
+    { q: "Apa yang terjadi jika kamu menambahkan Bloom pada sebuah objek?", o: ["Membuat objek lebih gelap", "Memberikan efek kilau pada objek", "Mengubah posisi objek"], a: 1 },
+    { q: "Bagaimana TimeOfDay memengaruhi pencahayaan di dalam game?", o: ["Mengubah warna objek", "Menambah/mengurangi bayangan", "Mengubah cahaya berdasarkan waktu siang/malam"], a: 2 },
+    { q: "Apa tujuan dari Spotlight dalam pencahayaan game?", o: ["Menambah cahaya merata di seluruh game", "Memberikan pencahayaan fokus pada area tertentu", "Menerangi seluruh dunia game"], a: 1 },
+    { q: "Kenapa GlobalShadows penting untuk efek realistis?", o: ["Membuat bayangan pada objek agar lebih tajam", "Menambah cahaya merata", "Mengurangi bayangan agar cerah"], a: 0 },
+    { q: "Apa yang bisa kamu lakukan dengan ColorCorrection?", o: ["Mengubah kontras dan saturasi warna", "Mengubah ukuran objek", "Menambah efek suara"], a: 0 }
+  ];
+
+  let qIdx = 0, sRight = 0, sWrong = 0;
+  function loadQuiz() {
+    if (qIdx >= quizData.length) {
+      document.getElementById('quiz-q').innerText = "Kuis Selesai! Klik Lanjut.";
+      document.getElementById('quiz-opts').innerHTML = "";
+      return;
+    }
+    const data = quizData[qIdx];
+    document.getElementById('quiz-q').innerText = data.q;
+    const opts = document.getElementById('quiz-opts');
+    opts.innerHTML = "";
+    data.o.forEach((text, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerText = text;
+      b.onclick = () => {
+        if (i === data.a) sRight++; else sWrong++;
+        document.getElementById('s-right').innerText = sRight;
+        document.getElementById('s-wrong').innerText = sWrong;
+        qIdx++; setTimeout(loadQuiz, 400);
+      };
+      opts.appendChild(b);
+    });
+  }
+</script>
+</body>
+</html>
